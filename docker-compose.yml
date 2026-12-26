@@ -1,0 +1,38 @@
+# mcp-docs — self-hosted MCP server
+#
+# First time:  docker compose build
+# Usage:       docker compose run --rm -T mcp-docs
+#   (the -T flag is REQUIRED — disables TTY so stdio stays clean)
+#
+# Env vars are read from .env automatically via ${VAR:-default}.
+
+services:
+  mcp-docs:
+    build: .
+    image: mcp-docs:latest
+    container_name: mcp-docs
+    stdin_open: true          # MCP stdio needs an open stdin
+    tty: false                # NEVER allocate a TTY for MCP
+    environment:
+      LLM_PROVIDER: ${LLM_PROVIDER:-openai}
+      LLM_MODEL: ${LLM_MODEL:-gpt-4o-mini}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      OLLAMA_BASE_URL: ${OLLAMA_BASE_URL:-http://ollama:11434}
+      MCP_DOCS_HOSTED: "false"
+    volumes:
+      - ${DOCS_DIR:-./documents}:/documents:ro
+    restart: "no"             # stdio servers are ephemeral; no restart
+    # Uncomment to use a local LLM (set LLM_PROVIDER=ollama in .env):
+    # depends_on:
+    #   - ollama
+
+  # ollama:
+  #   image: ollama/ollama:latest
+  #   container_name: mcp-docs-ollama
+  #   volumes:
+  #     - ollama_data:/root/.ollama
+  #   restart: unless-stopped
+
+# volumes:
+#   ollama_data:
