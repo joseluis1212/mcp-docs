@@ -7,7 +7,6 @@ import pytest
 
 from mcp_docs import extractors
 
-
 # ---------- _read_pdf ----------
 
 
