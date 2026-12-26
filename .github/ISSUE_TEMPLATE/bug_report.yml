@@ -1,0 +1,69 @@
+name: 🐛 Bug report
+description: Something is broken or behaves unexpectedly
+labels: ["bug", "needs-triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for filing a bug! Please fill in as much as you can — incomplete reports are hard to reproduce.
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: A clear description of the actual behavior.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Minimal reproduction
+      description: Exact commands, client config, and the PDF type you used (redact PII).
+      render: shell
+    validations:
+      required: true
+  - type: textarea
+    id: error
+    attributes:
+      label: Full error output
+      description: Paste the complete error. Redact API keys.
+      render: shell
+    validations:
+      required: false
+  - type: input
+    id: version
+    attributes:
+      label: mcp-docs version
+      placeholder: "0.1.0"
+    validations:
+      required: true
+  - type: dropdown
+    id: llm
+    attributes:
+      label: LLM provider
+      options:
+        - openai
+        - anthropic
+        - ollama
+        - other (please specify in the description)
+    validations:
+      required: true
+  - type: input
+    id: client
+    attributes:
+      label: MCP client + version
+      placeholder: "Claude Desktop 0.10.2, Cursor 0.42, ..."
+    validations:
+      required: true
+  - type: input
+    id: os
+    attributes:
+      label: OS + Docker version
+      placeholder: "macOS 15.2, Docker 27.3.1"
+    validations:
+      required: true
