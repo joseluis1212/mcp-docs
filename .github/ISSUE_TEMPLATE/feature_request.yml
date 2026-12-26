@@ -1,0 +1,49 @@
+name: ✨ Feature request
+description: Suggest a new tool, extractor, provider, or improvement
+labels: ["enhancement", "needs-triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Before opening: search existing issues and discussions — someone may have asked already.
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem are you trying to solve?
+      description: Describe the pain, not the solution. "I want OCR" is a solution. "My PDFs are scanned images, so extraction returns nothing" is the problem.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: What would you like to see?
+      description: Your suggested approach — a new tool, a config option, a provider, etc.
+    validations:
+      required: false
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives you considered
+    validations:
+      required: false
+  - type: dropdown
+    id: area
+    attributes:
+      label: Which area is this?
+      options:
+        - New extractor (document type)
+        - New LLM provider
+        - New MCP tool
+        - Improvement to an existing tool
+        - Documentation
+        - Developer experience / tooling
+        - Other
+    validations:
+      required: true
+  - type: checkboxes
+    id: contribute
+    attributes:
+      label: Are you willing to implement this?
+      options:
+        - label: Yes, I'd like to open a PR (maintainers will help)
+        - label: No, just suggesting
