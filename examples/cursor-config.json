@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "docs": {
+      "command": "docker",
+      "args": [
+        "compose",
+        "-f", "/absolute/path/to/mcp-docs/docker-compose.yml",
+        "run", "--rm", "-T", "mcp-docs"
+      ]
+    }
+  }
+}
