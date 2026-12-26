@@ -1,0 +1,31 @@
+cff-version: 1.2.0
+message: "If you use mcp-docs in academic work, please cite it using these metadata."
+title: "mcp-docs: An MCP server for structured document extraction"
+abstract: >-
+  mcp-docs is a Model Context Protocol (MCP) server that lets AI agents
+  extract structured data from PDF documents — invoices, contracts, and
+  arbitrary schemas — using the LLM provider of the user's choice.
+  It runs locally, is MIT-licensed, and requires no vendor lock-in.
+type: software
+license: MIT
+version: 0.1.0
+date-released: "2026-01-15"
+repository-code: "https://github.com/joseluis1212/mcp-docs"
+url: "https://github.com/joseluis1212/mcp-docs"
+keywords:
+  - mcp
+  - model-context-protocol
+  - llm
+  - ai-agents
+  - document-extraction
+  - pdf
+  - claude
+  - openai
+  - anthropic
+authors:
+  - family-names: "Your Last Name"
+    given-names: "Your First Name"
+    alias: "joseluis1212"
+    website: "https://your-website.example"
+  - name: "mcp-docs contributors"
+    website: "https://github.com/joseluis1212/mcp-docs/graphs/contributors"
