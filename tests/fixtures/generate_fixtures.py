@@ -13,7 +13,7 @@ HERE = Path(__file__).resolve().parent
 
 
 def make_invoice(path: Path) -> None:
-    c = canvas.Canvas(str(path), pagesize=letter)
+    c = canvas.Canvas(str(path), pagesize=letter, invariant=1)
     c.setTitle("Sample Invoice")
     c.setAuthor("mcp-docs fixture generator")
 
@@ -45,7 +45,7 @@ def make_invoice(path: Path) -> None:
 
 
 def make_contract(path: Path) -> None:
-    c = canvas.Canvas(str(path), pagesize=letter)
+    c = canvas.Canvas(str(path), pagesize=letter, invariant=1)
     c.setTitle("Sample Service Agreement")
     c.setAuthor("mcp-docs fixture generator")
 
