@@ -9,10 +9,9 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 
 # Install runtime deps first (better layer caching)
 COPY pyproject.toml README.md ./
-RUN pip install --no-cache-dir .
-
-# Copy source
 COPY src ./src
+
+RUN pip install --no-cache-dir .
 
 # Mount point for user documents
 RUN mkdir -p /documents
